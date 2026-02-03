@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_maintenance_equipment_hr_user,maintenance.equipment.hr.user,maintenance.model_maintenance_equipment,hr.group_hr_user,1,0,0,0
+access_maintenance_equipment_assignment_manager,maintenance.equipment.assignment.manager,maintenance.model_maintenance_equipment,hr_employee_equipment.group_equipment_assignment_manager,1,1,1,1

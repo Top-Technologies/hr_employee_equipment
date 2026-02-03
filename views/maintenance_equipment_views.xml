@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Add assignment_status field to equipment form view -->
+    <record id="hr_equipment_view_form" model="ir.ui.view">
+        <field name="name">maintenance.equipment.view.form.inherit.assignment</field>
+        <field name="model">maintenance.equipment</field>
+        <field name="inherit_id" ref="maintenance.hr_equipment_view_form"/>
+        <field name="arch" type="xml">
+            <field name="assign_date" position="after">
+                <field name="assignment_status" widget="badge"
+                       decoration-success="assignment_status == 'given'"
+                       decoration-warning="assignment_status == 'pending'"
+                       decoration-muted="assignment_status == 'returned'"/>
+            </field>
+        </field>
+    </record>
+
+    <!-- Add assignment_status field to equipment list view -->
+    <record id="hr_equipment_view_list" model="ir.ui.view">
+        <field name="name">maintenance.equipment.view.list.inherit.assignment</field>
+        <field name="model">maintenance.equipment</field>
+        <field name="inherit_id" ref="maintenance.hr_equipment_view_tree"/>
+        <field name="arch" type="xml">
+            <field name="assign_date" position="after">
+                <field name="assignment_status" string="Status" optional="show" 
+                       widget="badge"
+                       decoration-success="assignment_status == 'given'"
+                       decoration-warning="assignment_status == 'pending'"
+                       decoration-muted="assignment_status == 'returned'"/>
+            </field>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Add Equipment tab to employee form view -->
+    <record id="hr_employee_view_form_equipment" model="ir.ui.view">
+        <field name="name">hr.employee.view.form.inherit.equipment</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="priority" eval="60"/>
+        <field name="arch" type="xml">
+            <page name="hr_settings" position="after">
+                <page name="equipment" string="Equipment" groups="hr.group_hr_user">
+                    <field name="equipment_ids" readonly="1" context="{'default_employee_id': id}">
+                        <list create="0" delete="0" edit="0">
+                            <field name="name" string="Equipment"/>
+                            <field name="category_id" string="Category"/>
+                            <field name="serial_no" string="Serial Number" optional="show"/>
+                            <field name="assignment_status" string="Status" 
+                                   decoration-success="assignment_status == 'given'"
+                                   decoration-warning="assignment_status == 'pending'"
+                                   decoration-muted="assignment_status == 'returned'"
+                                   widget="badge"/>
+                            <field name="assign_date" string="Assign Date"/>
+                        </list>
+                    </field>
+                </page>
+            </page>
+        </field>
+    </record>
+</odoo>
